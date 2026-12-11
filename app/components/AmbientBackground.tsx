@@ -78,15 +78,16 @@ function ArchTunnel({ reduce, full, mobile, px, py, scroll }: {
   const ref = useRef<HTMLCanvasElement>(null);
   const SPACING = 90;
   const count = mobile ? (full ? 12 : 7) : full ? 22 : 12;
-  const rings = useRef<{ z: number; rot: number }[]>([]);
+  const rings = useRef<{ z: number; rot: number; info: boolean }[]>([]);
   if (rings.current.length !== count) {
-    rings.current = Array.from({ length: count }, (_, i) => ({ z: (i + 1) * SPACING, rot: (i % 5) * 0.05 - 0.1 }));
+    rings.current = Array.from({ length: count }, (_, i) => ({ z: (i + 1) * SPACING, rot: (i % 5) * 0.05 - 0.1, info: i % 3 === 0 }));
   }
+  // Colores del tema: se leen una vez y solo se vuelven a leer cuando cambia el esquema claro/oscuro,
+  // no en cada cuadro (getComputedStyle y matchMedia por cuadro fuerzan trabajo de estilos).
+  const palette = useRef({ gold: "201 162 39", info: "201 162 39", light: false });
 
   const draw = useCallback((ctx: CanvasRenderingContext2D, w: number, h: number, t: number, dt: number) => {
-    const gold = readRgb("--gold-rgb");
-    const info = readRgb("--info-rgb");
-    const light = window.matchMedia("(prefers-color-scheme: light)").matches;
+    const { gold, info, light } = palette.current;
     const dim = (full ? 1 : 0.55) * (light ? 0.55 : 1);
     const speed = full ? 38 : 20; // unidades por segundo
     // El centro del túnel queda detrás del logo (derecha en escritorio, arriba en el teléfono), no detrás del texto.
@@ -106,7 +107,7 @@ function ArchTunnel({ reduce, full, mobile, px, py, scroll }: {
       const fadeIn = Math.min(1, (total - r.z) / (SPACING * 3));
       const alpha = Math.min(1, k * 0.9) * (mobile ? 0.22 : 0.3) * dim * fadeIn;
       if (alpha < 0.01) continue;
-      const tone = list.indexOf(r) % 3 === 0 ? info : gold;
+      const tone = r.info ? info : gold;
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(r.rot + (reduce ? 0 : Math.sin(t * 0.25 + r.z * 0.01) * 0.04));
@@ -135,6 +136,13 @@ function ArchTunnel({ reduce, full, mobile, px, py, scroll }: {
     if (!ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w = 0, h = 0, raf = 0, last = 0;
+    const scheme = window.matchMedia("(prefers-color-scheme: light)");
+    const readPalette = () => {
+      palette.current = { gold: readRgb("--gold-rgb"), info: readRgb("--info-rgb"), light: scheme.matches };
+    };
+    readPalette();
+    const onScheme = () => { readPalette(); if (reduce) draw(ctx, w, h, 0, 0); };
+    scheme.addEventListener("change", onScheme);
     const resize = () => {
       w = el.clientWidth; h = el.clientHeight;
       el.width = Math.round(w * dpr); el.height = Math.round(h * dpr);
@@ -143,7 +151,7 @@ function ArchTunnel({ reduce, full, mobile, px, py, scroll }: {
     };
     resize();
     addEventListener("resize", resize);
-    if (reduce) return () => removeEventListener("resize", resize);
+    if (reduce) return () => { removeEventListener("resize", resize); scheme.removeEventListener("change", onScheme); };
     const loop = (ms: number) => {
       const t = ms / 1000;
       const dt = last ? Math.min(0.05, t - last) : 0;
@@ -154,7 +162,12 @@ function ArchTunnel({ reduce, full, mobile, px, py, scroll }: {
     const vis = () => { cancelAnimationFrame(raf); last = 0; if (!document.hidden) raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
     document.addEventListener("visibilitychange", vis);
-    return () => { cancelAnimationFrame(raf); removeEventListener("resize", resize); document.removeEventListener("visibilitychange", vis); };
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", vis);
+      scheme.removeEventListener("change", onScheme);
+    };
   }, [draw, reduce]);
 
   return <canvas ref={ref} className="amb-layer amb-canvas" />;
