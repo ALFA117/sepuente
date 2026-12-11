@@ -67,12 +67,12 @@ El SPEI lo hace un **driver intercambiable** (`RampDriver`): `MockDriver` (testn
 <td width="50%"><img src="docs/img/devs.jpg" alt="Documentación técnica con la lista de endpoints SEP" /><br/><b>Documentación para wallets</b> (<code>/devs</code>): URL base, todos los endpoints SEP y enlaces a la Demo Wallet de SDF y al <code>stellar.toml</code>.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/img/pitch.jpg" alt="Portada del pitch con la ficha técnica del proyecto" /><br/><b>Pitch por capítulos</b> (<code>/pitch</code>): narrativa con barra de progreso, navegación por teclado y ficha técnica.</td>
+<td width="50%"><img src="docs/img/pitch.jpg" alt="Portada del pitch con el logo 3D y las etiquetas SEP-1 · 10 · 24 · 38, No custodial, MIT y Serverless" /><br/><b>Pitch por capítulos</b> (<code>/pitch</code>): narrativa con barra de progreso, navegación por teclado y logo 3D en la portada.</td>
 <td width="50%"><img src="docs/img/protocolo.jpg" alt="Sección Protocolo: cero fondos en custodia, cualquier wallet, open source, driver intercambiable" /><br/><b>No custodial y abierto:</b> $0 en custodia, licencia MIT, compatible con cualquier wallet SEP-24 y un driver para conectar otro proveedor SPEI.</td>
 </tr>
 </table>
 
-También incluye un **chat de ayuda con 19 respuestas predeterminadas** (rotulado "no es IA") que sabe en qué paso de la demo vas, modo claro y oscuro, y logo 3D con three.js.
+También incluye un **chat de ayuda con 19 respuestas predeterminadas** (rotulado "no es IA") que sabe en qué paso de la demo vas, modo claro y oscuro, logo 3D con three.js y un fondo animado de arcos de puente que avanzan hacia la cámara (queda quieto con reduced-motion).
 
 ## 🏗️ Arquitectura
 
