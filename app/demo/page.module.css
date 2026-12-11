@@ -2,15 +2,16 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgb(var(--gold-rgb) / 0.08), transparent 60%);
 }
 
 .main {
   flex: 1;
   width: 100%;
-  max-width: 1120px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: var(--sp-10) max(var(--gutter), var(--safe-left)) var(--sp-16) max(var(--gutter), var(--safe-right));
+  padding: var(--sp-6) max(var(--gutter), var(--safe-left)) var(--sp-12) max(var(--gutter), var(--safe-right));
   display: flex;
   flex-direction: column;
   gap: var(--sp-6);
@@ -19,14 +20,25 @@
 /* ── Intro ── */
 .intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
 .introText, .introNotes { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
-.intro { padding-bottom: var(--sp-6); border-bottom: 1px solid var(--border-strong); gap: var(--sp-5); }
+.introBrand { width: 100%; max-width: 300px; margin: calc(-1 * var(--sp-4)) auto calc(-1 * var(--sp-2)); }
+@media (min-width: 880px) {
+  .intro {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-areas: "text brand" "notes notes";
+    column-gap: var(--sp-8);
+    align-items: center;
+  }
+  .introText { grid-area: text; }
+  .introNotes { grid-area: notes; }
+  .introBrand { grid-area: brand; max-width: 360px; margin: 0 auto; }
+}
 .title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem);
-  font-weight: 600;
-  line-height: 1.08;
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: var(--lh-tight);
   color: var(--cream);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 .lead { color: var(--muted); max-width: 60ch; line-height: 1.6; }
 
@@ -44,7 +56,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
-  background: var(--surface);
+  background:
+    linear-gradient(160deg, rgb(var(--gold-rgb) / 0.08), transparent 45%),
+    var(--surface);
+  border-color: rgb(var(--gold-rgb) / 0.22);
 }
 
 .walletHead {
@@ -123,16 +138,15 @@
   gap: var(--sp-1);
   padding: var(--sp-4) var(--sp-5);
   border-radius: var(--radius-md);
-  background: var(--bg-deep);
-  border: 1px solid var(--border);
+  background: linear-gradient(135deg, rgb(var(--gold-rgb) / 0.14), transparent 70%), rgb(var(--navy-deep-rgb) / 0.55);
+  border: 1px solid var(--border-gold);
   min-width: 0;
 }
-.pesosLabel { font-size: var(--fs-small); font-weight: 600; color: var(--muted); }
+.pesosLabel { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
 .pesosValue {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: clamp(2.25rem, 1.8rem + 2.4vw, 3rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-weight: 700;
   line-height: 1.1;
   color: var(--cream);
   font-variant-numeric: tabular-nums;
@@ -148,7 +162,7 @@
   gap: 2px var(--sp-4);
   margin-top: var(--sp-2);
   padding-top: var(--sp-2);
-  border-top: 1px solid var(--border);
+  border-top: 1px dashed var(--border);
   font-size: var(--fs-label);
   color: var(--subtle);
 }
@@ -228,20 +242,20 @@
 .stepNum {
   width: 32px;
   height: 32px;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-weight: 600;
-  border: 1px solid var(--border-strong);
-  color: var(--muted);
-  background: var(--surface);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  border: 1.5px solid var(--border-strong);
+  color: var(--subtle);
+  background: var(--bg-deep);
   transition: border-color var(--transition-base), color var(--transition-base), background var(--transition-base), box-shadow var(--transition-base);
 }
-.step[data-state="active"] .stepNum { border-color: var(--primary); color: var(--on-primary); background: var(--primary); }
-.step[data-state="done"] .stepNum { border-color: rgb(var(--success-rgb) / 0.6); color: var(--success); background: var(--success-dim); }
+.step[data-state="active"] .stepNum { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 0 4px var(--gold-dim); }
+.step[data-state="done"] .stepNum { border-color: var(--success); color: var(--bg); background: var(--success); }
 
 .stepBody { display: flex; flex-direction: column; gap: 2px; padding-top: 4px; min-width: 0; }
 .stepTitle { font-weight: 600; color: var(--cream); }
@@ -250,7 +264,7 @@
   display: inline-block;
   margin-left: 4px;
   padding: 1px 7px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   border: 1px solid var(--border);
   font-family: var(--font-body);
   font-size: var(--fs-label);

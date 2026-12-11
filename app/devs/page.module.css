@@ -2,7 +2,8 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background:
+    radial-gradient(100% 40% at 0% 0%, rgb(var(--gold-rgb) / 0.08), transparent 60%);
 }
 
 .main {
@@ -23,7 +24,7 @@
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
 .tags li {
   padding: 4px 10px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   border: 1px solid var(--border-strong);
   background: var(--surface);
   font-family: var(--font-mono);
@@ -64,10 +65,10 @@
   justify-content: center;
   font-family: var(--font-mono);
   font-size: var(--fs-label);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--gold);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
+  background: var(--gold-dim);
+  border: 1px solid var(--border-gold);
 }
 .h2 { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 700; color: var(--cream); line-height: var(--lh-tight); }
 
@@ -78,12 +79,11 @@
   gap: var(--sp-1) var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
+  border: 1px solid var(--border-gold);
+  background: var(--gold-dim);
 }
-.baseLabel { grid-column: 1; grid-row: 1; font-size: var(--fs-small); font-weight: 600; color: var(--muted); }
-.baseRow > :last-child { grid-column: 2; grid-row: 1; }
-.baseVal { grid-column: 1 / -1; grid-row: 2; font-family: var(--font-mono); color: var(--cream); font-size: 0.9375rem; min-width: 0; overflow-wrap: normal; }
+.baseLabel { grid-column: 1 / -1; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+.baseVal { color: var(--cream); font-size: 0.9375rem; }
 
 .list {
   list-style: none;
@@ -119,8 +119,7 @@
   font-family: var(--font-mono);
   font-size: 0.875rem;
   color: var(--cream);
-  overflow-wrap: normal;
-  word-break: normal;
+  overflow-wrap: anywhere;
 }
 .epNote { font-size: var(--fs-small); color: var(--muted); line-height: 1.5; }
 .envKey { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--cream); overflow-wrap: anywhere; min-width: 0; }
@@ -181,16 +180,16 @@
   top: var(--sp-3);
   width: 28px;
   height: 28px;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
   font-size: var(--fs-label);
-  font-weight: 600;
-  color: var(--cream);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
+  font-weight: 700;
+  color: var(--success);
+  background: var(--success-dim);
+  border: 1px solid rgb(var(--success-rgb) / 0.35);
 }
 .steps strong { color: var(--cream); font-size: var(--fs-body); }
 .steps a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
