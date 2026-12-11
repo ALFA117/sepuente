@@ -4,8 +4,13 @@ import { motion, useReducedMotion } from "motion/react";
 /** Arco de puente que se dibuja bajo una palabra del título (mismo gesto que el logo). */
 export function ArchUnderline({ className }: { className?: string }) {
   const reduce = useReducedMotion();
-  const draw = (delay: number) =>
-    reduce ? { initial: false as const } : { initial: { pathLength: 0 }, animate: { pathLength: 1 }, transition: { duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] as const } };
+  // El servidor no sabe si hay reduced-motion y manda el trazo vacío (pathLength 0): con reduced-motion
+  // se lleva al trazo completo en 0 ms en vez de omitir la animación, para que el arco no quede invisible.
+  const draw = (delay: number) => ({
+    initial: { pathLength: 0 },
+    animate: { pathLength: 1 },
+    transition: reduce ? { duration: 0 } : { duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] as const },
+  });
   return (
     <svg className={className} viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
       <motion.path d="M4 34 Q150 -10 296 34" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" {...draw(0.45)} />
